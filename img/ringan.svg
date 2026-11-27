@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+  <rect width="640" height="360" fill="#dcebf2"/>
+  <rect x="40" y="90" width="130" height="100" fill="#aebfbd"/><rect x="450" y="115" width="160" height="75" fill="#bec9c4"/>
+  <rect y="185" width="640" height="175" fill="#8fae8f"/>
+  <path d="M230 185h180l150 175H80z" fill="#69757c"/>
+  <path d="M320 195v30m0 22v36m0 26v40" stroke="#e9e5c8" stroke-width="6"/>
+  <ellipse cx="260" cy="315" rx="90" ry="17" fill="#7fc4e0" opacity=".85"/>
+  <rect x="180" y="14" width="280" height="34" rx="8" fill="#fff"/>
+  <text x="320" y="36" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#16324f">Ilustrasi simulasi: Ringan</text>
+</svg>

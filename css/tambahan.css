@@ -1,0 +1,110 @@
+/* ===== Tambahan untuk versi HTML + Bootstrap + Leaflet ===== */
+
+/* Reset kecil supaya Bootstrap tidak mengubah tampilan desain */
+:root { --bs-body-font-family: 'Inter', sans-serif; --bs-body-color: var(--navy); --bs-link-color-rgb: 27, 102, 136; }
+h1, h2, h3 { font-weight: 400; line-height: inherit; }
+h1, h2, h3, p, ol { margin: 0; }
+button { padding: 0; border: 0; background: none; color: inherit; }
+.btn-primary { --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--navy-dark); --bs-btn-hover-border-color: transparent; --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--navy-dark); --bs-btn-active-border-color: transparent; }
+.btn-secondary { --bs-btn-hover-color: var(--blue); --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: var(--blue); --bs-btn-active-color: var(--blue); --bs-btn-active-bg: var(--light-blue); --bs-btn-active-border-color: var(--blue); }
+
+/* Hiasan di beranda tidak boleh membuat halaman bergeser ke samping */
+.app { overflow-x: clip; }
+
+/* Tingkat genangan */
+.status-info { color: var(--blue-dark); background: var(--light-blue); }
+.list-pin.info, .legend-pin.info { color: var(--blue); background: var(--light-blue); }
+.dot.info { background: var(--blue); }
+.summary-card.info .summary-icon { color: var(--blue); background: var(--light-blue); }
+.status-explanation.info { color: var(--blue-dark); background: var(--light-blue); }
+.guide-card.g-info { border-top-color: var(--blue); }
+.g-info .guide-icon { color: var(--blue); background: var(--light-blue); }
+.guide-card.g-warning { border-top-color: var(--amber); }
+.g-warning .guide-icon { color: var(--amber-dark); background: var(--amber-soft); }
+.guide-card.g-danger { border-top-color: var(--red); }
+.g-danger .guide-icon { color: var(--red); background: var(--red-soft); }
+.summary-grid.four { grid-template-columns: repeat(4, 1fr); }
+
+/* Peta Leaflet. isolation: kontrol peta tidak menimpa header/navigasi */
+.leaflet-box { isolation: isolate; z-index: 0; background: #eef5ee; font-family: inherit; }
+.mini-map { height: 330px; border-radius: 14px; }
+.large-map-wrap { min-height: 620px; }
+.large-map-wrap > .leaflet-box { position: absolute; inset: 0; }
+.map-legend-box { bottom: 28px; }
+.pin-icon { background: none; border: 0; color: var(--blue); filter: drop-shadow(0 4px 4px rgba(22,50,79,.3)); }
+.pin-icon.warning { color: #d99413; }
+.pin-icon.danger { color: var(--red); }
+.pin-icon.pick { color: var(--navy); }
+.pin-icon svg path { fill: currentColor; stroke: #fff; }
+.pin-icon svg circle { fill: #fff; stroke: none; }
+.map-card-popup { min-width: 200px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+.map-card-popup strong { font-size: 13px; }
+.map-card-popup small { color: var(--gray); font-size: 11px; }
+.map-error { display: grid; place-items: center; height: 100%; min-height: 200px; padding: 20px; text-align: center; color: var(--gray); font-size: 13px; }
+.location-list { max-height: 560px; overflow-y: auto; }
+
+/* Foto */
+.report-photo { overflow: hidden; }
+.report-photo img { width: 100%; height: 100%; object-fit: cover; }
+.detail-photo { margin: 0; border-radius: 17px; overflow: hidden; background: #eef2f6; }
+.detail-photo img { width: 100%; height: 330px; object-fit: cover; display: block; }
+.detail-photo figcaption { padding: 9px 13px; color: var(--gray); font-size: 11px; }
+.detail-main .mini-map { height: 260px; margin-top: 18px; }
+.photo-preview { display: block; width: 100%; max-height: 260px; object-fit: contain; border-radius: 10px; margin-top: 10px; background: #eef2f6; }
+.photo-preview[hidden] { display: none; }
+.mine-tag { color: #247454; background: #e8f6ef; border-radius: 20px; padding: 4px 8px; font-size: 10px; font-weight: 700; }
+
+/* Formulir: teks 16px agar nyaman dan tidak memicu zoom otomatis di HP */
+.report-form .form-control { font-size: 16px; color: var(--navy); }
+.field > span { font-size: 12px; }
+.form-section-title h2 { font-size: 14px; }
+.form-section-title p { font-size: 11px; }
+.choice { cursor: pointer; align-items: center; }
+.choice input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--blue); }
+.choice:has(input:checked) { border-color: var(--blue); background: #f3f9fc; box-shadow: 0 0 0 1px var(--blue); }
+.choice > span:last-child { gap: 3px; }
+.choice strong { font-size: 13px; }.choice small { font-size: 11px; }
+.choice-grid { grid-template-columns: 1fr; }
+.pick-map { height: 300px; border-radius: 10px; margin: 0 0 12px; }
+.pick-map.leaflet-container { cursor: crosshair; }
+.error-message:empty { display: none; }
+.error-message { font-size: 12px; }
+.upload-zone { position: relative; }
+.upload-zone input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upload-zone:focus-within { outline: 3px solid rgba(36,123,160,.4); }
+.upload-zone strong { font-size: 13px; }.upload-zone small, .privacy-note { font-size: 11px; }
+.form-alert[hidden] { display: none; }
+.form-alert > span { font-size: 12px; }
+
+/* Notifikasi */
+#flash { position: fixed; z-index: 200; left: 50%; bottom: 84px; transform: translateX(-50%); width: min(460px, calc(100% - 24px)); }
+#flash .alert { margin: 0; box-shadow: var(--shadow); font-size: 14px; }
+.success-alert { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+
+/* Ukuran teks kecil dinaikkan agar terbaca oleh peserta pengujian */
+.demo-label, .status, .location-code { font-size: 11px; }
+.location-list strong { font-size: 12px; }.location-list small, .location-list .status { font-size: 10px; }
+.wide-main h3 { font-size: 15px; }.wide-main p { font-size: 12px; }
+.wide-data span { font-size: 11px; }.wide-data strong { font-size: 12px; }
+.report-meta, .report-card > p, .results-line, .demo-note, .legend span { font-size: 12px; }
+.search-field input, .select-field select { font-size: 13px; }
+.detail-stats div > span:last-child, .card-heading span, .report-note span { font-size: 12px; }
+.detail-stats strong, .status-explanation strong, .card-heading strong { font-size: 13px; }
+.status-explanation p, .notice-card p, .action-card p, .reading-steps p, .principles p, .guide-card > p { font-size: 12px; }
+.reading-steps strong, .how-layout li strong { font-size: 13px; }
+.mobile-nav button { font-size: 10px; }
+.footer-links button { cursor: pointer; font-size: 12px; }
+
+@media (max-width: 900px) {
+  .summary-grid.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .mini-map, .detail-photo img { height: 250px; }
+  .map-layout, .large-map-wrap { min-height: 65vh; }
+  .map-legend-box { top: auto; left: 10px; right: auto; bottom: 28px; }
+  .search-field input, .select-field select { font-size: 16px; }
+  .select-field { grid-column: 1 / -1; }
+  .mobile-nav button:nth-child(3) span[data-icon] { display: grid; }
+  .report-grid .report-card:last-child { display: block; }
+  #flash { bottom: 76px; }
+}
